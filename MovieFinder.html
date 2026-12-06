@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movie Finder - Recommendation System</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6fa;
+    color: #222;
+}
+
+header {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    margin: 0 0 10px;
+    font-size: 34px;
+}
+
+header p {
+    color: #dbeafe;
+    margin: 0;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+h2 {
+    color: #172554;
+    margin-top: 0;
+}
+
+.genres {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.genre {
+    background: #f1f5f9;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.genre:hover {
+    background: #dbeafe;
+}
+
+.genre input {
+    margin-right: 7px;
+}
+
+button {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.recommend-btn {
+    background: #1d4ed8;
+    color: white;
+}
+
+.recommend-btn:hover {
+    background: #1e40af;
+}
+
+.reset-btn {
+    background: #e2e8f0;
+    color: #222;
+    margin-left: 7px;
+}
+
+.movie-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.movie-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 17px;
+}
+
+.movie-card h3 {
+    color: #172554;
+    margin: 0 0 10px;
+    font-size: 17px;
+}
+
+.score {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.tags {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+.empty {
+    color: #64748b;
+    text-align: center;
+    padding: 20px;
+}
+
+.result-info {
+    color: #475569;
+    margin-bottom: 10px;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    padding: 20px;
+    font-size: 13px;
+}
+
+@media (max-width: 500px) {
+    header h1 {
+        font-size: 27px;
+    }
+
+    .section {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Movie Finder</h1>
+    <p>A Content-Based Movie Recommendation System</p>
+</header>
+
+<main class="container">
+
+    <section class="section">
+        <h2>1. Choose Your Favorite Genres</h2>
+        <p>Select one or more genres to discover movies you may like.</p>
+
+        <div class="genres" id="genreList">
+            <label class="genre"><input type="checkbox" value="Action"> Action</label>
+            <label class="genre"><input type="checkbox" value="Adventure"> Adventure</label>
+            <label class="genre"><input type="checkbox" value="Animation"> Animation</label>
+            <label class="genre"><input type="checkbox" value="Comedy"> Comedy</label>
+            <label class="genre"><input type="checkbox" value="Crime"> Crime</label>
+            <label class="genre"><input type="checkbox" value="Drama"> Drama</label>
+            <label class="genre"><input type="checkbox" value="Fantasy"> Fantasy</label>
+            <label class="genre"><input type="checkbox" value="Horror"> Horror</label>
+            <label class="genre"><input type="checkbox" value="Mystery"> Mystery</label>
+            <label class="genre"><input type="checkbox" value="Romance"> Romance</label>
+            <label class="genre"><input type="checkbox" value="Sci-Fi"> Sci-Fi</label>
+            <label class="genre"><input type="checkbox" value="Thriller"> Thriller</label>
+        </div>
+
+        <button class="recommend-btn" onclick="recommendMovies()">
+            Recommend Movies
+        </button>
+
+        <button class="reset-btn" onclick="resetPage()">
+            Reset
+        </button>
+    </section>
+
+    <section class="section">
+        <h2>2. Recommended Movies</h2>
+        <p id="resultMessage">Your recommendations will appear here.</p>
+
+        <div class="movie-list" id="movieResults">
+            <p class="empty">
+                Select your favorite genres and click "Recommend Movies".
+            </p>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>3. How Does It Work?</h2>
+
+        <p>
+            This prototype uses <strong>Content-Based Filtering</strong>.
+            It compares the genres selected by the user with the genres
+            assigned to each movie.
+        </p>
+
+        <p>
+            <strong>Similarity Score = (Matching Genres / Total Unique Genres) × 100%</strong>
+        </p>
+
+        <p>
+            Movies with higher similarity scores are recommended first.
+            The system uses movie content rather than other users' preferences.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    Movie Finder | Introduction to Information Technology
+</footer>
+
+<script>
+
+// Movie database: 110 sample movies
+const movies = [
+    {title:"The Avengers", genres:["Action","Adventure","Sci-Fi"]},
+    {title:"Avengers: Endgame", genres:["Action","Adventure","Sci-Fi","Drama"]},
+    {title:"Avengers: Infinity War", genres:["Action","Adventure","Sci-Fi"]},
+    {title:"Iron Man", genres:["Action","Adventure","Sci-Fi"]},
+    {title:"Captain America: The First Avenger", genres:["Action","Adventure","Sci-Fi"]},
+    {title:"Captain America: The Winter Soldier", genres:["Action","Thriller","Sci-Fi"]},
+    {title:"Thor", genres:["Action","Adventure","Fantasy"]},
+    {title:"Black Panther", genres:["Action","Adventure","Sci-Fi"]},
+    {title:"Doctor Strange", genres:["Action","Adventure","Fantasy"]},
+    {title:"Guardians of the Galaxy", genres:["Action","Adventure","Sci-Fi","Comedy"]},
+
+    {title:"The Dark Knight", genres:["Action","Crime","Drama","Thriller"]},
+    {title:"Batman Begins", genres:["Action","Crime","Drama"]},
+    {title:"The Batman", genres:["Action","Crime","Mystery","Thriller"]},
+    {title:"Joker", genres:["Crime","Drama","Thriller"]},
+    {title:"Inception", genres:["Action","Sci-Fi","Thriller","Mystery"]},
+    {title:"Interstellar", genres:["Adventure","Drama","Sci-Fi"]},
+    {title:"Tenet", genres:["Action","Sci-Fi","Thriller"]},
+    {title:"The Matrix", genres:["Action","Sci-Fi"]},
+    {title:"The Matrix Reloaded", genres:["Action","Sci-Fi"]},
+    {title:"Mad Max: Fury Road", genres:["Action","Adventure","Sci-Fi"]},
+
+    {title:"John Wick", genres:["Action","Crime","Thriller"]},
+    {title:"John Wick: Chapter 2", genres:["Action","Crime","Thriller"]},
+    {title:"Gladiator", genres:["Action","Adventure","Drama"]},
+    {title:"Braveheart", genres:["Action","Drama","War"]},
+    {title:"Top Gun: Maverick", genres:["Action","Drama"]},
+    {title:"Mission: Impossible - Fallout", genres:["Action","Adventure","Thriller"]},
+    {title:"Skyfall", genres:["Action","Adventure","Thriller"]},
+    {title:"Casino Royale", genres:["Action","Adventure","Thriller"]},
+    {title:"The Hunger Games", genres:["Action","Adventure","Sci-Fi"]},
+    {title:"Divergent", genres:["Action","Adventure","Sci-Fi"]},
+
+    {title:"Avatar", genres:["Action","Adventure","Fantasy","Sci-Fi"]},
+    {title:"Avatar: The Way of Water", genres:["Action","Adventure","Fantasy","Sci-Fi"]},
+    {title:"Jurassic Park", genres:["Adventure","Sci-Fi","Thriller"]},
+    {title:"Jurassic World", genres:["Action","Adventure","Sci-Fi"]},
+    {title:"The Lord of the Rings: The Fellowship of the Ring", genres:["Adventure","Fantasy","Drama"]},
+    {title:"The Lord of the Rings: The Two Towers", genres:["Adventure","Fantasy","Action"]},
+    {title:"The Lord of the Rings: The Return of the King", genres:["Adventure","Fantasy","Drama"]},
+    {title:"The Hobbit: An Unexpected Journey", genres:["Adventure","Fantasy"]},
+    {title:"Harry Potter and the Sorcerer's Stone", genres:["Adventure","Fantasy"]},
+    {title:"Harry Potter and the Prisoner of Azkaban", genres:["Adventure","Fantasy","Mystery"]},
+
+    {title:"Fantastic Beasts and Where to Find Them", genres:["Adventure","Fantasy"]},
+    {title:"Pirates of the Caribbean", genres:["Action","Adventure","Fantasy"]},
+    {title:"The Chronicles of Narnia", genres:["Adventure","Fantasy"]},
+    {title:"Dungeons & Dragons: Honor Among Thieves", genres:["Action","Adventure","Fantasy","Comedy"]},
+    {title:"The Princess Bride", genres:["Adventure","Fantasy","Romance","Comedy"]},
+    {title:"Jumanji: Welcome to the Jungle", genres:["Action","Adventure","Comedy","Fantasy"]},
+    {title:"The Mummy", genres:["Action","Adventure","Fantasy"]},
+    {title:"King Kong", genres:["Action","Adventure","Drama"]},
+    {title:"Life of Pi", genres:["Adventure","Drama","Fantasy"]},
+    {title:"The Revenant", genres:["Adventure","Drama","Thriller"]},
+
+    {title:"Toy Story", genres:["Animation","Adventure","Comedy"]},
+    {title:"Toy Story 2", genres:["Animation","Adventure","Comedy"]},
+    {title:"Finding Nemo", genres:["Animation","Adventure","Comedy"]},
+    {title:"Finding Dory", genres:["Animation","Adventure","Comedy"]},
+    {title:"Inside Out", genres:["Animation","Comedy","Drama"]},
+    {title:"Inside Out 2", genres:["Animation","Comedy","Drama"]},
+    {title:"Up", genres:["Animation","Adventure","Comedy","Drama"]},
+    {title:"WALL-E", genres:["Animation","Adventure","Sci-Fi","Romance"]},
+    {title:"Coco", genres:["Animation","Adventure","Fantasy","Drama"]},
+    {title:"Ratatouille", genres:["Animation","Comedy","Drama"]},
+
+    {title:"Frozen", genres:["Animation","Adventure","Fantasy","Romance"]},
+    {title:"Frozen II", genres:["Animation","Adventure","Fantasy"]},
+    {title:"Moana", genres:["Animation","Adventure","Fantasy"]},
+    {title:"Zootopia", genres:["Animation","Adventure","Comedy","Crime"]},
+    {title:"Big Hero 6", genres:["Animation","Action","Adventure","Sci-Fi"]},
+    {title:"The Incredibles", genres:["Animation","Action","Adventure","Comedy"]},
+    {title:"Spider-Man: Into the Spider-Verse", genres:["Animation","Action","Adventure","Sci-Fi"]},
+    {title:"Spider-Man: Across the Spider-Verse", genres:["Animation","Action","Adventure","Sci-Fi"]},
+    {title:"Shrek", genres:["Animation","Adventure","Comedy","Fantasy","Romance"]},
+    {title:"Kung Fu Panda", genres:["Animation","Action","Adventure","Comedy"]},
+
+    {title:"Despicable Me", genres:["Animation","Comedy","Crime"]},
+    {title:"Minions", genres:["Animation","Adventure","Comedy"]},
+    {title:"The Lion King", genres:["Animation","Adventure","Drama"]},
+    {title:"How to Train Your Dragon", genres:["Animation","Action","Adventure","Fantasy"]},
+    {title:"The Lego Movie", genres:["Animation","Action","Adventure","Comedy"]},
+    {title:"Monsters, Inc.", genres:["Animation","Comedy","Fantasy"]},
+    {title:"Monsters University", genres:["Animation","Comedy","Fantasy"]},
+    {title:"Soul", genres:["Animation","Adventure","Drama","Fantasy"]},
+    {title:"The Mitchells vs. the Machines", genres:["Animation","Adventure","Comedy","Sci-Fi"]},
+    {title:"Puss in Boots: The Last Wish", genres:["Animation","Action","Adventure","Comedy","Fantasy"]},
+
+    {title:"La La Land", genres:["Drama","Romance","Comedy"]},
+    {title:"Titanic", genres:["Drama","Romance"]},
+    {title:"The Notebook", genres:["Drama","Romance"]},
+    {title:"Pride and Prejudice", genres:["Drama","Romance"]},
+    {title:"Me Before You", genres:["Drama","Romance"]},
+    {title:"The Fault in Our Stars", genres:["Drama","Romance"]},
+    {title:"500 Days of Summer", genres:["Drama","Romance","Comedy"]},
+    {title:"A Star Is Born", genres:["Drama","Romance"]},
+    {title:"About Time", genres:["Drama","Romance","Fantasy","Comedy"]},
+    {title:"Before Sunrise", genres:["Drama","Romance"]},
+
+    {title:"The Hangover", genres:["Comedy","Crime"]},
+    {title:"Superbad", genres:["Comedy"]},
+    {title:"Home Alone", genres:["Comedy","Family"]},
+    {title:"The Mask", genres:["Comedy","Fantasy"]},
+    {title:"Groundhog Day", genres:["Comedy","Fantasy","Romance"]},
+    {title:"Mean Girls", genres:["Comedy","Drama"]},
+    {title:"The Devil Wears Prada", genres:["Comedy","Drama"]},
+    {title:"Crazy Rich Asians", genres:["Comedy","Drama","Romance"]},
+    {title:"Knives Out", genres:["Comedy","Crime","Mystery","Drama"]},
+    {title:"The Grand Budapest Hotel", genres:["Comedy","Drama","Adventure"]},
+
+    {title:"Get Out", genres:["Horror","Mystery","Thriller"]},
+    {title:"A Quiet Place", genres:["Horror","Sci-Fi","Thriller"]},
+    {title:"The Conjuring", genres:["Horror","Mystery","Thriller"]},
+    {title:"It", genres:["Horror","Drama","Thriller"]},
+    {title:"The Shining", genres:["Horror","Drama","Thriller"]},
+    {title:"Scream", genres:["Horror","Mystery","Thriller"]},
+    {title:"The Sixth Sense", genres:["Drama","Mystery","Thriller"]},
+    {title:"Shutter Island", genres:["Drama","Mystery","Thriller"]},
+    {title:"Gone Girl", genres:["Crime","Drama","Mystery","Thriller"]},
+    {title:"Se7en", genres:["Crime","Drama","Mystery","Thriller"]}
+];
+
+// Recommendation function
+function recommendMovies() {
+
+    const checkboxes = document.querySelectorAll(
+        '#genreList input[type="checkbox"]:checked'
+    );
+
+    const selectedGenres = Array.from(checkboxes).map(
+        checkbox => checkbox.value
+    );
+
+    const results = document.getElementById("movieResults");
+    const message = document.getElementById("resultMessage");
+
+    if (selectedGenres.length === 0) {
+        message.textContent = "Please select at least one genre.";
+        results.innerHTML = "";
+        return;
+    }
+
+    const recommendations = movies.map(movie => {
+
+        const matchedGenres = movie.genres.filter(genre =>
+            selectedGenres.includes(genre)
+        );
+
+        const allGenres = new Set([
+            ...selectedGenres,
+            ...movie.genres
+        ]);
+
+        const score = Math.round(
+            matchedGenres.length / allGenres.size * 100
+        );
+
+        return {
+            ...movie,
+            matchedGenres: matchedGenres,
+            score: score
+        };
+    });
+
+    const filteredMovies = recommendations
+        .filter(movie => movie.score > 0)
+        .sort((a, b) => b.score - a.score);
+
+    message.textContent =
+        "Found " + filteredMovies.length +
+        " matching movies out of " + movies.length + " movies.";
+
+    results.innerHTML = "";
+
+    filteredMovies.forEach(movie => {
+
+        const card = document.createElement("div");
+        card.className = "movie-card";
+
+        const title = document.createElement("h3");
+        title.textContent = movie.title;
+
+        const score = document.createElement("span");
+        score.className = "score";
+        score.textContent = movie.score + "% Match";
+
+        const tags = document.createElement("p");
+        tags.className = "tags";
+        tags.textContent = "Genres: " + movie.genres.join(", ");
+
+        const reason = document.createElement("p");
+        reason.className = "tags";
+        reason.textContent =
+            "Matching genres: " + movie.matchedGenres.join(", ");
+
+        card.appendChild(title);
+        card.appendChild(score);
+        card.appendChild(tags);
+        card.appendChild(reason);
+
+        results.appendChild(card);
+    });
+
+    if (filteredMovies.length === 0) {
+        results.innerHTML =
+            '<p class="empty">No matching movies found.</p>';
+    }
+}
+
+// Reset function
+function resetPage() {
+
+    const checkboxes = document.querySelectorAll(
+        '#genreList input[type="checkbox"]'
+    );
+
+    checkboxes.forEach(checkbox => {
+        checkbox.checked = false;
+    });
+
+    document.getElementById("resultMessage").textContent =
+        "Your recommendations will appear here.";
+
+    document.getElementById("movieResults").innerHTML =
+        '<p class="empty">Select your favorite genres and click "Recommend Movies".</p>';
+}
+
+</script>
+
+</body>
+</html>
