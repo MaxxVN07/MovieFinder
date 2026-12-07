@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -66,14 +65,47 @@ h2 {
     padding: 12px;
     border-radius: 8px;
     cursor: pointer;
+    border: 2px solid transparent;
 }
 
 .genre:hover {
     background: #dbeafe;
 }
 
+.genre.selected {
+    background: #dbeafe;
+    border-color: #1d4ed8;
+    font-weight: bold;
+}
+
 .genre input {
     margin-right: 7px;
+}
+
+.genre small {
+    color: #64748b;
+    font-weight: normal;
+}
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+    margin-bottom: 18px;
+    color: #475569;
+    font-size: 14px;
+}
+
+.options label {
+    cursor: pointer;
+}
+
+.selected-info {
+    color: #1e40af;
+    font-weight: bold;
+    margin: 0 0 16px;
+    min-height: 20px;
 }
 
 button {
@@ -82,6 +114,12 @@ button {
     border-radius: 7px;
     cursor: pointer;
     font-size: 15px;
+}
+
+button:focus-visible,
+.genre:focus-within {
+    outline: 3px solid #93c5fd;
+    outline-offset: 2px;
 }
 
 .recommend-btn {
@@ -97,6 +135,18 @@ button {
     background: #e2e8f0;
     color: #222;
     margin-left: 7px;
+}
+
+.more-btn {
+    display: block;
+    margin: 22px auto 0;
+    background: #dbeafe;
+    color: #1e40af;
+    font-weight: bold;
+}
+
+.more-btn:hover {
+    background: #bfdbfe;
 }
 
 .movie-list {
@@ -118,6 +168,12 @@ button {
     font-size: 17px;
 }
 
+.rank {
+    color: #64748b;
+    font-weight: normal;
+    margin-right: 4px;
+}
+
 .score {
     display: inline-block;
     background: #dbeafe;
@@ -128,11 +184,45 @@ button {
     font-weight: bold;
 }
 
+.bar {
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 3px;
+    margin: 10px 0 12px;
+    overflow: hidden;
+}
+
+.bar span {
+    display: block;
+    height: 100%;
+    background: #1d4ed8;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.chip {
+    font-size: 12px;
+    padding: 3px 9px;
+    border-radius: 12px;
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.chip.match {
+    background: #1d4ed8;
+    color: white;
+}
+
 .tags {
     color: #64748b;
     font-size: 13px;
     line-height: 1.5;
-    margin-bottom: 0;
+    margin: 0;
 }
 
 .empty {
@@ -144,6 +234,116 @@ button {
 .result-info {
     color: #475569;
     margin-bottom: 10px;
+}
+
+.note {
+    background: #f1f5f9;
+    border-radius: 8px;
+    padding: 14px 16px;
+    color: #475569;
+}
+
+
+.profiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 6px 0 18px;
+    color: #475569;
+    font-size: 14px;
+}
+
+.profile-btn {
+    background: #f1f5f9;
+    color: #1e40af;
+    padding: 8px 14px;
+    font-size: 14px;
+    border: 1px solid #bfdbfe;
+}
+
+.profile-btn:hover {
+    background: #dbeafe;
+}
+
+.rate-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.rate-item {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.rate-item.rated {
+    border-color: #93c5fd;
+    background: #f8fbff;
+}
+
+.rate-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: #172554;
+    margin-bottom: 4px;
+}
+
+.stars button {
+    background: none;
+    padding: 0 2px;
+    font-size: 24px;
+    color: #cbd5e1;
+    line-height: 1.2;
+}
+
+.stars button.on {
+    color: #f59e0b;
+}
+
+.stars button:hover {
+    color: #f59e0b;
+}
+
+.slider-box {
+    background: #f1f5f9;
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+}
+
+.slider-box input[type="range"] {
+    width: 100%;
+    margin: 10px 0 6px;
+}
+
+.slider-ends {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.mode-label {
+    font-weight: bold;
+    color: #1e40af;
+}
+
+.pred {
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #b45309;
+}
+
+.why {
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 4px 0 0;
 }
 
 footer {
@@ -169,7 +369,7 @@ footer {
 
 <header>
     <h1>Movie Finder</h1>
-    <p>A Content-Based Movie Recommendation System</p>
+    <p>Content-Based, Collaborative and Hybrid Movie Recommendation</p>
 </header>
 
 <main class="container">
@@ -178,19 +378,14 @@ footer {
         <h2>1. Choose Your Favorite Genres</h2>
         <p>Select one or more genres to discover movies you may like.</p>
 
-        <div class="genres" id="genreList">
-            <label class="genre"><input type="checkbox" value="Action"> Action</label>
-            <label class="genre"><input type="checkbox" value="Adventure"> Adventure</label>
-            <label class="genre"><input type="checkbox" value="Animation"> Animation</label>
-            <label class="genre"><input type="checkbox" value="Comedy"> Comedy</label>
-            <label class="genre"><input type="checkbox" value="Crime"> Crime</label>
-            <label class="genre"><input type="checkbox" value="Drama"> Drama</label>
-            <label class="genre"><input type="checkbox" value="Fantasy"> Fantasy</label>
-            <label class="genre"><input type="checkbox" value="Horror"> Horror</label>
-            <label class="genre"><input type="checkbox" value="Mystery"> Mystery</label>
-            <label class="genre"><input type="checkbox" value="Romance"> Romance</label>
-            <label class="genre"><input type="checkbox" value="Sci-Fi"> Sci-Fi</label>
-            <label class="genre"><input type="checkbox" value="Thriller"> Thriller</label>
+        <div class="genres" id="genreList"></div>
+
+        <p class="selected-info" id="selectedInfo"></p>
+
+        <div class="options">
+            <span>Match:</span>
+            <label><input type="radio" name="mode" value="any" checked> Any selected genre</label>
+            <label><input type="radio" name="mode" value="all"> All selected genres</label>
         </div>
 
         <button class="recommend-btn" onclick="recommendMovies()">
@@ -204,17 +399,65 @@ footer {
 
     <section class="section">
         <h2>2. Recommended Movies</h2>
-        <p id="resultMessage">Your recommendations will appear here.</p>
+        <p id="resultMessage" class="result-info" aria-live="polite">
+            Your recommendations will appear here.
+        </p>
 
         <div class="movie-list" id="movieResults">
             <p class="empty">
                 Select your favorite genres and click "Recommend Movies".
             </p>
         </div>
+
+        <button class="more-btn" id="moreBtn" onclick="showMore()" hidden>
+            Show more movies
+        </button>
     </section>
 
     <section class="section">
-        <h2>3. How Does It Work?</h2>
+        <h2>3. Rate Movies You Know</h2>
+        <p>
+            Give a score from 1 to 5 stars to at least 3 movies. The system compares
+            your scores with a group of <strong>sample users</strong> and finds the ones
+            with the most similar taste.
+        </p>
+
+        <div class="profiles">
+            <span>Quick demo:</span>
+            <button class="profile-btn" onclick="loadProfile('scifi')">Sci-Fi fan</button>
+            <button class="profile-btn" onclick="loadProfile('romance')">Romance fan</button>
+            <button class="profile-btn" onclick="loadProfile('family')">Animation fan</button>
+            <button class="profile-btn" onclick="clearRatings()">Clear ratings</button>
+        </div>
+
+        <div class="rate-grid" id="rateGrid"></div>
+
+        <div class="slider-box">
+            <div>Recommendation method: <span class="mode-label" id="modeLabel"></span></div>
+            <input type="range" id="blend" min="0" max="100" step="25" value="100" aria-label="Blend between content-based and collaborative">
+            <div class="slider-ends">
+                <span>Content-based (genres)</span>
+                <span>Hybrid</span>
+                <span>Collaborative (similar users)</span>
+            </div>
+        </div>
+
+        <button class="recommend-btn" onclick="recommendFromRatings()">
+            Recommend From My Ratings
+        </button>
+    </section>
+
+    <section class="section">
+        <h2>4. Recommendations From Your Ratings</h2>
+        <p id="cfMessage" class="result-info" aria-live="polite">
+            Rate some movies above, then click "Recommend From My Ratings".
+        </p>
+
+        <div class="movie-list" id="cfResults"></div>
+    </section>
+
+    <section class="section">
+        <h2>5. How Does It Work?</h2>
 
         <p>
             This prototype uses <strong>Content-Based Filtering</strong>.
@@ -223,12 +466,36 @@ footer {
         </p>
 
         <p>
-            <strong>Similarity Score = (Matching Genres / Total Unique Genres) × 100%</strong>
+            <strong>Similarity Score = (Shared Genres / Total Unique Genres) × 100%</strong>
         </p>
 
         <p>
-            Movies with higher similarity scores are recommended first.
-            The system uses movie content rather than other users' preferences.
+            <em>Example:</em> you pick Action + Sci-Fi. A movie is tagged
+            Action, Sci-Fi, Comedy. Shared genres = 2, total unique genres = 3,
+            so the score is 2 ÷ 3 ≈ 67%.
+        </p>
+
+        <p>
+            Movies with higher scores are recommended first. If two movies
+            have the same score, the one with more shared genres comes first.
+        </p>
+
+        <p>
+            <strong>Collaborative Filtering</strong> works differently. It ignores genres and
+            looks at ratings: (1) find users whose ratings are similar to yours,
+            (2) look at what they rated highly, (3) predict your rating and rank the movies.
+            Similarity is measured with the Pearson correlation of the movies both of you rated.
+        </p>
+
+        <p>
+            <strong>Hybrid</strong> mixes both scores. Use the slider in section 3 to change the balance.
+        </p>
+
+        <p class="note">
+            <strong>Note:</strong> the other users in this demo are <strong>simulated sample users</strong>
+            (made by a fixed formula), not real people. Content-based filtering needs no other users,
+            but it cannot learn from them. Collaborative filtering can, but it needs enough ratings
+            to work (the "new user" problem).
         </p>
     </section>
 
@@ -364,110 +631,528 @@ const movies = [
     {title:"Se7en", genres:["Crime","Drama","Mystery","Thriller"]}
 ];
 
-// Recommendation function
+const PAGE_SIZE = 12;
+
+// Build the genre list from the data, so every genre used by a movie can be selected
+const allGenres = [...new Set(movies.flatMap(movie => movie.genres))].sort();
+
+let ranked = [];   // movies that match the current selection, best first
+let shown = 0;     // how many of them are on screen
+
+const genreList = document.getElementById("genreList");
+const results = document.getElementById("movieResults");
+const message = document.getElementById("resultMessage");
+const moreBtn = document.getElementById("moreBtn");
+const selectedInfo = document.getElementById("selectedInfo");
+
+function buildGenreList() {
+    allGenres.forEach(genre => {
+        const count = movies.filter(movie => movie.genres.includes(genre)).length;
+
+        const label = document.createElement("label");
+        label.className = "genre";
+
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.value = genre;
+
+        const small = document.createElement("small");
+        small.textContent = " (" + count + ")";
+
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(genre));
+        label.appendChild(small);
+        genreList.appendChild(label);
+    });
+}
+
+function getSelectedGenres() {
+    return Array.from(
+        genreList.querySelectorAll('input[type="checkbox"]:checked')
+    ).map(checkbox => checkbox.value);
+}
+
+function updateSelectedInfo() {
+    const selected = getSelectedGenres();
+
+    genreList.querySelectorAll(".genre").forEach(label => {
+        label.classList.toggle("selected", label.querySelector("input").checked);
+    });
+
+    selectedInfo.textContent = selected.length === 0
+        ? ""
+        : "Selected (" + selected.length + "): " + selected.join(", ");
+}
+
+// Score one movie: shared genres / total unique genres
+function scoreMovie(movie, selected) {
+    const matched = movie.genres.filter(genre => selected.includes(genre));
+    const unique = new Set([...selected, ...movie.genres]);
+
+    return {
+        ...movie,
+        matchedGenres: matched,
+        uniqueCount: unique.size,
+        score: Math.round(matched.length / unique.size * 100)
+    };
+}
+
 function recommendMovies() {
+    const selected = getSelectedGenres();
+    const mode = document.querySelector('input[name="mode"]:checked').value;
 
-    const checkboxes = document.querySelectorAll(
-        '#genreList input[type="checkbox"]:checked'
-    );
+    results.innerHTML = "";
+    moreBtn.hidden = true;
+    ranked = [];
+    shown = 0;
 
-    const selectedGenres = Array.from(checkboxes).map(
-        checkbox => checkbox.value
-    );
-
-    const results = document.getElementById("movieResults");
-    const message = document.getElementById("resultMessage");
-
-    if (selectedGenres.length === 0) {
+    if (selected.length === 0) {
         message.textContent = "Please select at least one genre.";
-        results.innerHTML = "";
         return;
     }
 
-    const recommendations = movies.map(movie => {
-
-        const matchedGenres = movie.genres.filter(genre =>
-            selectedGenres.includes(genre)
+    ranked = movies
+        .map(movie => scoreMovie(movie, selected))
+        .filter(movie => mode === "all"
+            ? movie.matchedGenres.length === selected.length
+            : movie.matchedGenres.length > 0)
+        .sort((a, b) =>
+            b.score - a.score ||
+            b.matchedGenres.length - a.matchedGenres.length ||
+            a.title.localeCompare(b.title)
         );
 
-        const allGenres = new Set([
-            ...selectedGenres,
-            ...movie.genres
-        ]);
-
-        const score = Math.round(
-            matchedGenres.length / allGenres.size * 100
-        );
-
-        return {
-            ...movie,
-            matchedGenres: matchedGenres,
-            score: score
-        };
-    });
-
-    const filteredMovies = recommendations
-        .filter(movie => movie.score > 0)
-        .sort((a, b) => b.score - a.score);
-
-    message.textContent =
-        "Found " + filteredMovies.length +
-        " matching movies out of " + movies.length + " movies.";
-
-    results.innerHTML = "";
-
-    filteredMovies.forEach(movie => {
-
-        const card = document.createElement("div");
-        card.className = "movie-card";
-
-        const title = document.createElement("h3");
-        title.textContent = movie.title;
-
-        const score = document.createElement("span");
-        score.className = "score";
-        score.textContent = movie.score + "% Match";
-
-        const tags = document.createElement("p");
-        tags.className = "tags";
-        tags.textContent = "Genres: " + movie.genres.join(", ");
-
-        const reason = document.createElement("p");
-        reason.className = "tags";
-        reason.textContent =
-            "Matching genres: " + movie.matchedGenres.join(", ");
-
-        card.appendChild(title);
-        card.appendChild(score);
-        card.appendChild(tags);
-        card.appendChild(reason);
-
-        results.appendChild(card);
-    });
-
-    if (filteredMovies.length === 0) {
-        results.innerHTML =
-            '<p class="empty">No matching movies found.</p>';
+    if (ranked.length === 0) {
+        message.textContent = "No movies found.";
+        results.innerHTML = mode === "all"
+            ? '<p class="empty">No movie has all of these genres. Try "Any selected genre".</p>'
+            : '<p class="empty">No matching movies found.</p>';
+        return;
     }
+
+    showMore();
 }
 
-// Reset function
+function showMore() {
+    const selected = getSelectedGenres();
+    const next = ranked.slice(shown, shown + PAGE_SIZE);
+
+    next.forEach((movie, i) => {
+        results.appendChild(createCard(movie, shown + i + 1, selected));
+    });
+
+    shown += next.length;
+    moreBtn.hidden = shown >= ranked.length;
+
+    message.textContent =
+        "Found " + ranked.length + " matching movies out of " + movies.length +
+        ". Showing the top " + shown + ".";
+}
+
+function createCard(movie, rank, selected) {
+    const card = document.createElement("div");
+    card.className = "movie-card";
+
+    const title = document.createElement("h3");
+    const rankText = document.createElement("span");
+    rankText.className = "rank";
+    rankText.textContent = "#" + rank;
+    title.appendChild(rankText);
+    title.appendChild(document.createTextNode(movie.title));
+
+    const score = document.createElement("span");
+    score.className = "score";
+    score.textContent = movie.score + "% Match";
+
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    const fill = document.createElement("span");
+    fill.style.width = movie.score + "%";
+    bar.appendChild(fill);
+
+    // Genre chips: genres the user selected are highlighted
+    const chips = document.createElement("div");
+    chips.className = "chips";
+    movie.genres.forEach(genre => {
+        const chip = document.createElement("span");
+        chip.className = "chip" + (selected.includes(genre) ? " match" : "");
+        chip.textContent = genre;
+        chips.appendChild(chip);
+    });
+
+    const reason = document.createElement("p");
+    reason.className = "tags";
+    reason.textContent =
+        movie.matchedGenres.length + " shared ÷ " +
+        movie.uniqueCount + " total genres = " + movie.score + "%";
+
+    card.appendChild(title);
+    card.appendChild(score);
+    card.appendChild(bar);
+    card.appendChild(chips);
+    card.appendChild(reason);
+
+    return card;
+}
+
 function resetPage() {
-
-    const checkboxes = document.querySelectorAll(
-        '#genreList input[type="checkbox"]'
-    );
-
-    checkboxes.forEach(checkbox => {
+    genreList.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
         checkbox.checked = false;
     });
 
-    document.getElementById("resultMessage").textContent =
-        "Your recommendations will appear here.";
+    document.querySelector('input[name="mode"][value="any"]').checked = true;
 
-    document.getElementById("movieResults").innerHTML =
+    ranked = [];
+    shown = 0;
+    moreBtn.hidden = true;
+    updateSelectedInfo();
+
+    message.textContent = "Your recommendations will appear here.";
+    results.innerHTML =
         '<p class="empty">Select your favorite genres and click "Recommend Movies".</p>';
 }
+
+
+// ===================== Collaborative filtering (sample users) =====================
+
+// Movies that people can rate in the page (well-known, spread over genres)
+const ratablePool = [
+    "The Avengers", "The Dark Knight", "Inception", "Interstellar", "The Matrix", "Avatar",
+    "Jurassic Park", "The Lord of the Rings: The Fellowship of the Ring",
+    "Harry Potter and the Sorcerer's Stone", "Titanic", "The Notebook", "La La Land",
+    "Toy Story", "Finding Nemo", "Frozen", "The Lion King", "Shrek", "Coco",
+    "The Hangover", "Superbad", "Knives Out", "Get Out", "The Conjuring", "Gone Girl"
+];
+
+// Taste of each simulated user: genres they tend to like / dislike
+const tastes = [
+    {name: "Ann",   likes: ["Sci-Fi", "Action"],                dislikes: ["Romance"]},
+    {name: "Ben",   likes: ["Romance", "Drama"],                dislikes: ["Horror", "Action"]},
+    {name: "Cam",   likes: ["Animation", "Comedy", "Family"],   dislikes: ["Horror"]},
+    {name: "Dung",  likes: ["Horror", "Thriller", "Mystery"],   dislikes: ["Animation"]},
+    {name: "Em",    likes: ["Fantasy", "Adventure"],            dislikes: ["Crime"]},
+    {name: "Phuc",  likes: ["Crime", "Thriller", "Drama"],      dislikes: ["Animation", "Romance"]},
+    {name: "Giang", likes: ["Comedy", "Romance"],               dislikes: ["Horror", "War"]},
+    {name: "Hai",   likes: ["Action", "Adventure", "Sci-Fi"],   dislikes: ["Drama"]},
+    {name: "Khoa",  likes: ["Animation", "Adventure", "Fantasy"], dislikes: ["Crime", "Thriller"]},
+    {name: "Lan",   likes: ["Drama", "Mystery"],                dislikes: ["Action"]},
+    {name: "Minh",  likes: ["Sci-Fi", "Thriller"],              dislikes: ["Comedy"]},
+    {name: "Nga",   likes: ["Romance", "Fantasy", "Comedy"],    dislikes: ["Horror", "Crime"]},
+    {name: "Quan",  likes: ["Action", "Crime", "Thriller"],     dislikes: ["Animation", "Romance"]},
+    {name: "Trang", likes: ["Animation", "Comedy", "Romance"],  dislikes: ["Thriller"]},
+    {name: "Vu",    likes: ["Horror", "Sci-Fi", "Mystery"],     dislikes: ["Romance", "Family"]},
+    {name: "Yen",   likes: ["Drama", "Romance", "Mystery"],     dislikes: ["Action", "Horror"]}
+];
+
+// Small deterministic random generator, so the sample users are always the same
+function mulberry32(seed) {
+    return function () {
+        seed |= 0;
+        seed = seed + 0x6D2B79F5 | 0;
+        let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+}
+
+function average(list) {
+    return list.reduce((sum, x) => sum + x, 0) / list.length;
+}
+
+const poolSet = new Set(ratablePool);
+
+// Each sample user rates about 80% of the popular movies and 40% of the others
+const simUsers = tastes.map((taste, index) => {
+    const random = mulberry32(1000 + index * 97);
+    const ratings = {};
+
+    movies.forEach(movie => {
+        const chance = poolSet.has(movie.title) ? 0.8 : 0.4;
+        if (random() > chance) return;
+
+        const liked = movie.genres.filter(g => taste.likes.includes(g)).length;
+        const disliked = movie.genres.filter(g => taste.dislikes.includes(g)).length;
+        const raw = 3 + 1.1 * liked - 1.1 * disliked + (random() - 0.5) * 1.2;
+
+        ratings[movie.title] = Math.max(1, Math.min(5, Math.round(raw)));
+    });
+
+    return {name: taste.name, ratings: ratings, mean: average(Object.values(ratings))};
+});
+
+const movieByTitle = {};
+movies.forEach(movie => { movieByTitle[movie.title] = movie; });
+
+const demoProfiles = {
+    scifi: {"Inception": 5, "Interstellar": 5, "The Matrix": 5, "Avatar": 4, "The Avengers": 4,
+            "Titanic": 1, "The Notebook": 1},
+    romance: {"Titanic": 5, "The Notebook": 5, "La La Land": 5, "Frozen": 4,
+              "The Hangover": 2, "The Conjuring": 1, "The Matrix": 2},
+    family: {"Toy Story": 5, "Finding Nemo": 5, "Frozen": 5, "Coco": 5, "The Lion King": 4,
+             "Shrek": 4, "Get Out": 1, "The Conjuring": 1, "Gone Girl": 2}
+};
+
+let myRatings = {};
+
+const rateGrid = document.getElementById("rateGrid");
+const cfResults = document.getElementById("cfResults");
+const cfMessage = document.getElementById("cfMessage");
+const blend = document.getElementById("blend");
+const modeLabel = document.getElementById("modeLabel");
+
+function buildRatingGrid() {
+    ratablePool.forEach(title => {
+        const item = document.createElement("div");
+        item.className = "rate-item";
+        item.dataset.title = title;
+
+        const name = document.createElement("div");
+        name.className = "rate-title";
+        name.textContent = title;
+
+        const stars = document.createElement("div");
+        stars.className = "stars";
+
+        for (let n = 1; n <= 5; n++) {
+            const star = document.createElement("button");
+            star.type = "button";
+            star.textContent = "★";
+            star.setAttribute("aria-label", "Rate " + title + " " + n + " stars");
+            star.onclick = () => setRating(title, n);
+            stars.appendChild(star);
+        }
+
+        item.appendChild(name);
+        item.appendChild(stars);
+        rateGrid.appendChild(item);
+    });
+}
+
+function setRating(title, n) {
+    if (myRatings[title] === n) {
+        delete myRatings[title];      // click the same star again to remove the rating
+    } else {
+        myRatings[title] = n;
+    }
+    paintRatings();
+}
+
+function paintRatings() {
+    rateGrid.querySelectorAll(".rate-item").forEach(item => {
+        const rating = myRatings[item.dataset.title] || 0;
+        item.classList.toggle("rated", rating > 0);
+        item.querySelectorAll("button").forEach((star, i) => {
+            star.classList.toggle("on", i < rating);
+        });
+    });
+}
+
+function loadProfile(name) {
+    myRatings = {...demoProfiles[name]};
+    paintRatings();
+    recommendFromRatings();
+}
+
+function clearRatings() {
+    myRatings = {};
+    paintRatings();
+    cfResults.innerHTML = "";
+    cfMessage.textContent = 'Rate some movies above, then click "Recommend From My Ratings".';
+}
+
+function updateModeLabel() {
+    const value = Number(blend.value);
+    modeLabel.textContent =
+        value === 0 ? "Content-based only" :
+        value === 100 ? "Collaborative only" :
+        "Hybrid (" + value + "% collaborative, " + (100 - value) + "% content)";
+}
+
+// Pearson correlation on the movies both users rated.
+// Multiplied by n / (n + 2): a match on very few movies is less trustworthy.
+function similarity(mine, user) {
+    const common = Object.keys(mine).filter(title => title in user.ratings);
+    const n = common.length;
+    if (n < 2) return 0;
+
+    const a = common.map(title => mine[title]);
+    const b = common.map(title => user.ratings[title]);
+    const meanA = average(a);
+    const meanB = average(b);
+
+    let top = 0, sumA = 0, sumB = 0;
+    for (let i = 0; i < n; i++) {
+        top += (a[i] - meanA) * (b[i] - meanB);
+        sumA += (a[i] - meanA) ** 2;
+        sumB += (b[i] - meanB) ** 2;
+    }
+    if (sumA === 0 || sumB === 0) return 0;
+
+    return top / Math.sqrt(sumA * sumB) * (n / (n + 2));
+}
+
+function findNeighbors(k) {
+    return simUsers
+        .map(user => ({user: user, sim: similarity(myRatings, user)}))
+        .filter(x => x.sim > 0)
+        .sort((a, b) => b.sim - a.sim)
+        .slice(0, k);
+}
+
+// Predicted rating = my average + weighted average of how much neighbors liked it
+// compared with their own average.
+function predictRating(title, neighbors, myMean) {
+    let top = 0, bottom = 0;
+    const who = [];
+
+    neighbors.forEach(({user, sim}) => {
+        if (title in user.ratings) {
+            top += sim * (user.ratings[title] - user.mean);
+            bottom += sim;
+            who.push({name: user.name, rating: user.ratings[title], sim: sim});
+        }
+    });
+
+    if (bottom === 0) return null;
+
+    // +0.5 in the bottom: one similar user alone is weak evidence, more users give a stronger prediction
+    const predicted = Math.max(1, Math.min(5, myMean + top / (bottom + 0.5)));
+    who.sort((a, b) => b.sim - a.sim);
+    return {predicted: predicted, who: who};
+}
+
+function recommendFromRatings() {
+    const ratedTitles = Object.keys(myRatings);
+    const alpha = Number(blend.value) / 100;
+    cfResults.innerHTML = "";
+
+    if (ratedTitles.length < 3) {
+        cfMessage.textContent = "Please rate at least 3 movies.";
+        return;
+    }
+
+    const myMean = average(ratedTitles.map(title => myRatings[title]));
+
+    // Genres of the movies the user rated 4 or 5 stars = content profile
+    const likedGenres = new Set();
+    ratedTitles.forEach(title => {
+        if (myRatings[title] >= 4) movieByTitle[title].genres.forEach(g => likedGenres.add(g));
+    });
+
+    if (alpha < 1 && likedGenres.size === 0) {
+        cfMessage.textContent = "Give at least one movie 4 or 5 stars, so we know which genres you like.";
+        return;
+    }
+
+    const neighbors = findNeighbors(6);
+
+    if (alpha > 0 && neighbors.length === 0) {
+        cfMessage.textContent =
+            "No sample user is similar to you yet. Rate more of the movies above (or try the Hybrid / Content-based setting).";
+        return;
+    }
+
+    const candidates = movies
+        .filter(movie => !(movie.title in myRatings))
+        .map(movie => {
+            const shared = movie.genres.filter(g => likedGenres.has(g)).length;
+            const unique = new Set([...likedGenres, ...movie.genres]).size;
+            const content = unique === 0 ? 0 : shared / unique;
+
+            const cf = alpha > 0 ? predictRating(movie.title, neighbors, myMean) : null;
+            const cfScore = cf ? (cf.predicted - 1) / 4 : null;
+
+            // No similar user rated this movie: use a neutral 0.5 for the collaborative part
+            const final = alpha * (cfScore === null ? 0.5 : cfScore) + (1 - alpha) * content;
+
+            return {movie: movie, content: content, cf: cf, score: final};
+        })
+        .filter(x => alpha < 1 || x.cf !== null)
+        .sort((a, b) => b.score - a.score ||
+            (b.cf ? b.cf.who.length : 0) - (a.cf ? a.cf.who.length : 0) ||
+            a.movie.title.localeCompare(b.movie.title))
+        .slice(0, 10);
+
+    const neighborText = alpha > 0
+        ? " Most similar users: " + neighbors.slice(0, 3).map(n => n.user.name + " (" + n.sim.toFixed(2) + ")").join(", ") + "."
+        : "";
+
+    cfMessage.textContent = "Method: " + modeLabel.textContent + "." + neighborText;
+
+    candidates.forEach((item, i) => {
+        cfResults.appendChild(createCfCard(item, i + 1, likedGenres, alpha));
+    });
+}
+
+function createCfCard(item, rank, likedGenres, alpha) {
+    const card = document.createElement("div");
+    card.className = "movie-card";
+
+    const title = document.createElement("h3");
+    const rankText = document.createElement("span");
+    rankText.className = "rank";
+    rankText.textContent = "#" + rank;
+    title.appendChild(rankText);
+    title.appendChild(document.createTextNode(item.movie.title));
+
+    const score = document.createElement("span");
+    score.className = "score";
+    score.textContent = Math.round(item.score * 100) + "% Match";
+    card.appendChild(title);
+    card.appendChild(score);
+
+    if (item.cf) {
+        const pred = document.createElement("span");
+        pred.className = "pred";
+        pred.textContent = "Predicted ★ " + item.cf.predicted.toFixed(1);
+        card.appendChild(pred);
+    }
+
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    const fill = document.createElement("span");
+    fill.style.width = Math.round(item.score * 100) + "%";
+    bar.appendChild(fill);
+    card.appendChild(bar);
+
+    const chips = document.createElement("div");
+    chips.className = "chips";
+    item.movie.genres.forEach(genre => {
+        const chip = document.createElement("span");
+        chip.className = "chip" + (likedGenres.has(genre) ? " match" : "");
+        chip.textContent = genre;
+        chips.appendChild(chip);
+    });
+    card.appendChild(chips);
+
+    if (alpha > 0) {
+        const why = document.createElement("p");
+        why.className = "why";
+        why.textContent = item.cf
+            ? "Similar users: " + item.cf.who.slice(0, 3).map(w => w.name + " gave " + w.rating + "★").join(", ")
+            : "No similar user has rated this movie yet.";
+        card.appendChild(why);
+    }
+
+    if (alpha < 1) {
+        const why = document.createElement("p");
+        why.className = "why";
+        why.textContent = "Genre match with the movies you liked: " + Math.round(item.content * 100) + "%";
+        card.appendChild(why);
+    }
+
+    return card;
+}
+
+buildRatingGrid();
+updateModeLabel();
+blend.addEventListener("input", updateModeLabel);
+blend.addEventListener("change", () => {
+    if (Object.keys(myRatings).length >= 3) recommendFromRatings();
+});
+
+buildGenreList();
+genreList.addEventListener("change", updateSelectedInfo);
 
 </script>
 
